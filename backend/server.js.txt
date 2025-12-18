@@ -1,0 +1,23 @@
+const express = require("express");
+const app = express();
+
+const students = [
+  { studentId: "1", name: "أحمد علي", year: "الأولى" },
+  { studentId: "2", name: "محمد حسن", year: "الثانية" }
+];
+
+app.get("/student/:id", (req, res) => {
+  const student = students.find(
+    s => s.studentId === req.params.id
+  );
+
+  if (!student) {
+    return res.status(404).json({ message: "مش موجود" });
+  }
+
+  res.json(student);
+});
+
+app.listen(3000, () => {
+  console.log("Server running on http://localhost:3000");
+});
